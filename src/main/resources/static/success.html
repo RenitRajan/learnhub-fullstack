@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LearnHub</title>
+    <link rel="stylesheet" href="css/success.css">
+</head>
+<body>
+<nav>
+    <a class="logo" href="index.html"><span>📖</span>LearnHub</a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">Mentor</a></li>
+        <li><a href="#">Group</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+    <!-- <a href="getstarted.html" class="btn-green" style="margin-left:auto;">Get Started</a>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button> -->
+</nav>
+
+<div class="getstarted-wrap">
+
+    <!-- ── LEFT PANEL ── -->
+    <div class="gs-left">
+        <div class="brand">📖 LearnHub</div>
+        <div class="img">
+            <img src="images/hero-img.jpg" alt="">
+        </div>
+        <h1>Start Your Learning Journey Today</h1>
+        <p>Join 50,000+ students worldwide transforming their careers with industry-leading courses and world-class mentors.</p>
+
+        <div class="gs-perks">
+            <div class="perk">
+                <div class="perk-icon">🎓</div>
+                <div class="perk-text">
+                    <strong>200+ Expert Courses</strong>
+                    <span>Learn from industry professionals at your own pace</span>
+                </div>
+            </div>
+            <div class="perk">
+                <div class="perk-icon">📜</div>
+                <div class="perk-text">
+                    <strong>Verified Certificates</strong>
+                    <span>Earn credentials that employers actually recognize</span>
+                </div>
+            </div>
+            <div class="perk">
+                <div class="perk-icon">👥</div>
+                <div class="perk-text">
+                    <strong>Global Community</strong>
+                    <span>Connect and collaborate with learners from 150+ countries</span>
+                </div>
+            </div>
+            <div class="perk">
+                <div class="perk-icon">♾️</div>
+                <div class="perk-text">
+                    <strong>Lifetime Access</strong>
+                    <span>Buy once, access forever — including all future updates</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="gs-stats">
+            <div class="gs-stat"><strong>50K+</strong><span>Students</span></div>
+            <div class="gs-stat"><strong>200+</strong><span>Courses</span></div>
+            <div class="gs-stat"><strong>4.9★</strong><span>Rating</span></div>
+            <div class="gs-stat"><strong>50+</strong><span>Mentors</span></div>
+        </div>
+    </div>
+
+    <!-- ── RIGHT PANEL ── -->
+    <div class="gs-right">
+        <div class="form-header">
+            <h2>Create Your Account</h2>
+            <p>Fill in your details below to get started for free.</p>
+        </div>
+
+        <!-- TAB SWITCHER -->
+        <div class="tab-switcher">
+            <button class="tab-btn active" onclick="switchTab('register', this)">Register</button>
+            <button class="tab-btn" onclick="switchTab('login', this)">Sign In</button>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div class="error-msg" id="errorMsg">⚠️ Please fix the errors below before submitting.</div>
+
+        <!-- ── REGISTER FORM ── -->
+        <form id="registerForm" onsubmit="handleSubmit(event, 'register')">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>First Name <span>*</span></label>
+                    <div class="input-icon-wrap">
+                        <span class="icon">👤</span>
+                        <input type="text" class="form-control" id="firstName" name="firstName"
+                               placeholder="John" oninput="validateField(this)" required/>
+                    </div>
+                    <span class="field-error" id="firstNameErr">Please enter your first name.</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name <span>*</span></label>
+                    <div class="input-icon-wrap">
+                        <span class="icon">👤</span>
+                        <input type="text" class="form-control" id="lastName" name="lastName"
+                               placeholder="Smith" oninput="validateField(this)" required/>
+                    </div>
+                    <span class="field-error" id="lastNameErr">Please enter your last name.</span>
+                </div>
+
+                <div class="form-group span2">
+                    <label>Email Address <span>*</span></label>
+                    <div class="input-icon-wrap">
+                        <span class="icon">✉️</span>
+                        <input type="email" class="form-control" id="email" name="email"
+                               placeholder="john@example.com" oninput="validateEmail(this)" required/>
+                    </div>
+                    <span class="field-error" id="emailErr">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group span2">
+                    <label>Phone Number</label>
+                    <div class="phone-wrap">
+                        <select class="phone-prefix" name="phoneCode">
+                            <option value="+1">🇺🇸 +1</option>
+                            <option value="+44">🇬🇧 +44</option>
+                            <option value="+91">🇮🇳 +91</option>
+                            <option value="+61">🇦🇺 +61</option>
+                            <option value="+49">🇩🇪 +49</option>
+                            <option value="+33">🇫🇷 +33</option>
+                            <option value="+971">🇦🇪 +971</option>
+                            <option value="+65">🇸🇬 +65</option>
+                        </select>
+                        <input type="tel" class="form-control" id="phone" name="phone"
+                               placeholder="(555) 000-0000" style="flex:1;"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" class="form-control" id="dob" name="dob"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select class="form-control" name="gender">
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Non-binary</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="form-group span2">
+                    <label>I am interested in <span>*</span></label>
+                    <select class="form-control" name="interest" id="interest" onchange="validateField(this)" required>
+                        <option value="">Select your learning goal</option>
+                        <option>Web Development</option>
+                        <option>UI/UX Design</option>
+                        <option>Data Science & Analytics</option>
+                        <option>Digital Marketing</option>
+                        <option>Business & Entrepreneurship</option>
+                        <option>Cloud & DevOps</option>
+                        <option>Python & AI</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="field-error" id="interestErr">Please select a learning goal.</span>
+                </div>
+
+                <div class="form-group span2">
+                    <label>Experience Level</label>
+                    <select class="form-control" name="level">
+                        <option value="">Select your level</option>
+                        <option>Complete Beginner</option>
+                        <option>Some Experience</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                    </select>
+                </div>
+
+                <div class="form-group span2">
+                    <label>Password <span>*</span></label>
+                    <div class="password-wrap">
+                        <input type="password" class="form-control" id="password" name="password"
+                               placeholder="Min. 8 characters" oninput="checkStrength(this)" required/>
+                        <button type="button" class="toggle-pw" onclick="togglePw('password', this)">👁</button>
+                    </div>
+                    <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                    <div class="strength-label" id="strengthLabel"></div>
+                    <span class="field-error" id="passwordErr">Password must be at least 8 characters.</span>
+                </div>
+
+                <div class="form-group span2">
+                    <label>Confirm Password <span>*</span></label>
+                    <div class="password-wrap">
+                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                               placeholder="Re-enter password" oninput="validateConfirm(this)" required/>
+                        <button type="button" class="toggle-pw" onclick="togglePw('confirmPassword', this)">👁</button>
+                    </div>
+                    <span class="field-error" id="confirmErr">Passwords do not match.</span>
+                </div>
+
+                <div class="form-group span2">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required/>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> <span style="color:#ef4444;">*</span></label>
+                    </div>
+                    <div class="checkbox-group" style="margin-top:8px;">
+                        <input type="checkbox" id="newsletter" name="newsletter"/>
+                        <label for="newsletter">Send me course updates and learning tips via email</label>
+                    </div>
+                </div>
+
+            </div><!-- end form-grid -->
+
+            <!-- Social Login -->
+            <div class="divider">or sign up with</div>
+            <div class="social-btns-row">
+                <a href="#" class="social-login-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    Google
+                </a>
+                <a href="#" class="social-login-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Facebook
+                </a>
+            </div>
+
+            <button type="submit" class="submit-btn" id="registerBtn">
+                <span id="registerBtnText">Create My Account →</span>
+                <div class="loader" id="registerLoader"></div>
+            </button>
+
+            <!-- SUCCESS -->
+            <div class="success-msg" id="registerSuccess">
+                <div class="check-circle">✓</div>
+                <h3>Account Created!</h3>
+                <p>Welcome to LearnHub! Redirecting you to your dashboard...</p>
+            </div>
+
+        </form>
+
+        <!-- ── LOGIN FORM ── -->
+        <form id="loginForm" style="display:none;" onsubmit="handleSubmit(event, 'login')">
+            <div class="form-grid full">
+
+                <div class="form-group">
+                    <label>Email Address <span>*</span></label>
+                    <div class="input-icon-wrap">
+                        <span class="icon">✉️</span>
+                        <input type="email" class="form-control" id="loginEmail" name="email"
+                               placeholder="john@example.com" required/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password <span>*</span></label>
+                    <div class="password-wrap">
+                        <input type="password" class="form-control" id="loginPassword" name="password"
+                               placeholder="Your password" required/>
+                        <button type="button" class="toggle-pw" onclick="togglePw('loginPassword', this)">👁</button>
+                    </div>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember" name="remember"/>
+                        <label for="remember" style="margin:0;">Remember me</label>
+                    </div>
+                    <a href="#" style="font-size:13px;color:#22c55e;text-decoration:none;">Forgot password?</a>
+                </div>
+
+            </div>
+
+            <div class="divider">or sign in with</div>
+            <div class="social-btns-row">
+                <a href="#" class="social-login-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    Google
+                </a>
+                <a href="#" class="social-login-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Facebook
+                </a>
+            </div>
+
+            <button type="submit" class="submit-btn" id="loginBtn">
+                <span id="loginBtnText">Sign In →</span>
+                <div class="loader" id="loginLoader"></div>
+            </button>
+
+            <div class="success-msg" id="loginSuccess">
+                <div class="check-circle">✓</div>
+                <h3>Welcome Back!</h3>
+                <p>Login successful. Redirecting to your dashboard...</p>
+            </div>
+
+        </form>
+
+    </div><!-- gs-right -->
+</div><!-- getstarted-wrap -->
+
+<script>
+    /* ── TAB SWITCHER ── */
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('loginForm').style.display   = tab === 'login'    ? 'block' : 'none';
+      document.getElementById('errorMsg').classList.remove('show');
+    }
+
+    /* ── PASSWORD TOGGLE ── */
+    function togglePw(id, btn) {
+      const inp = document.getElementById(id);
+      if (inp.type === 'password') { inp.type = 'text';     btn.textContent = '🙈'; }
+      else                         { inp.type = 'password'; btn.textContent = '👁';  }
+    }
+
+    /* ── PASSWORD STRENGTH ── */
+    function checkStrength(inp) {
+      const v = inp.value;
+      const fill  = document.getElementById('strengthFill');
+      const label = document.getElementById('strengthLabel');
+      let score = 0;
+      if (v.length >= 8)               score++;
+      if (/[A-Z]/.test(v))             score++;
+      if (/[0-9]/.test(v))             score++;
+      if (/[^A-Za-z0-9]/.test(v))      score++;
+      const levels = [
+        { w:'0%',  bg:'#e2e8f0', txt:'' },
+        { w:'25%', bg:'#ef4444', txt:'Weak' },
+        { w:'50%', bg:'#f59e0b', txt:'Fair' },
+        { w:'75%', bg:'#22c55e', txt:'Good' },
+        { w:'100%',bg:'#15803d', txt:'Strong ✓' },
+      ];
+      fill.style.width      = levels[score].w;
+      fill.style.background = levels[score].bg;
+      label.textContent     = levels[score].txt;
+      label.style.color     = levels[score].bg;
+    }
+
+    /* ── VALIDATION ── */
+    function validateField(el) {
+      const errId = el.id + 'Err';
+      const err = document.getElementById(errId);
+      if (!el.value.trim()) {
+        el.classList.add('invalid'); el.classList.remove('valid');
+        if (err) err.style.display = 'block';
+      } else {
+        el.classList.remove('invalid'); el.classList.add('valid');
+        if (err) err.style.display = 'none';
+      }
+    }
+    function validateEmail(el) {
+      const err = document.getElementById('emailErr');
+      const ok  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+      el.classList.toggle('invalid', !ok);
+      el.classList.toggle('valid', ok);
+      if (err) err.style.display = ok ? 'none' : 'block';
+    }
+    function validateConfirm(el) {
+      const pw  = document.getElementById('password').value;
+      const err = document.getElementById('confirmErr');
+      const ok  = el.value === pw && el.value.length > 0;
+      el.classList.toggle('invalid', !ok);
+      el.classList.toggle('valid', ok);
+      if (err) err.style.display = ok ? 'none' : 'block';
+    }
+
+    /* ── FORM SUBMIT ── */
+    function handleSubmit(e, type) {
+      e.preventDefault();
+      const form = e.target;
+      const errBanner = document.getElementById('errorMsg');
+
+      if (type === 'register') {
+        /* basic validation */
+        const fields = ['firstName','lastName','email','interest'];
+        let hasErr = false;
+        fields.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el.value.trim()) {
+            el.classList.add('invalid');
+            const err = document.getElementById(id + 'Err');
+            if (err) err.style.display = 'block';
+            hasErr = true;
+          }
+        });
+        const pw  = document.getElementById('password').value;
+        const cpw = document.getElementById('confirmPassword').value;
+        if (pw.length < 8) {
+          document.getElementById('password').classList.add('invalid');
+          document.getElementById('passwordErr').style.display = 'block';
+          hasErr = true;
+        }
+        if (pw !== cpw) {
+          document.getElementById('confirmPassword').classList.add('invalid');
+          document.getElementById('confirmErr').style.display = 'block';
+          hasErr = true;
+        }
+        if (!document.getElementById('terms').checked) {
+          errBanner.textContent = '⚠️ Please accept the Terms of Service to continue.';
+          errBanner.classList.add('show'); hasErr = true;
+        }
+        if (hasErr) { errBanner.classList.add('show'); return; }
+        errBanner.classList.remove('show');
+      }
+
+      /* collect data */
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.submittedAt = new Date().toISOString();
+
+      /* show loader */
+      const btn     = document.getElementById(type + 'Btn');
+      const btnText = document.getElementById(type + 'BtnText');
+      const loader  = document.getElementById(type + 'Loader');
+      btn.disabled = true;
+      btnText.style.display = 'none';
+      loader.style.display  = 'block';
+
+      /* ─────────────────────────────────────────────
+         🔌 BACKEND INTEGRATION POINT
+         Replace the URL below with your actual API endpoint.
+         The data object contains all collected user fields.
+
+         Example endpoints:
+           POST https://your-api.com/api/register
+           POST https://your-api.com/api/login
+           POST https://your-backend.onrender.com/users
+           POST http://localhost:5000/api/auth/register
+
+         The form sends JSON. Make sure your backend
+         sets the correct CORS headers.
+      ───────────────────────────────────────────── */
+      const API_URL = type === 'register'
+      ? 'http://localhost:8080/save'
+      : 'http://localhost:8080/login';   // ← Replace with your backend URL
+
+      fetch(API_URL, {
+  method : 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(data)
+})
+.then(async res => {
+
+   const responseText = await res.text();
+
+   console.log("Server Response:", responseText);
+
+   if(!res.ok){
+      throw new Error(responseText);
+   }
+
+   return responseText;
+})
+.then(result => {
+
+   console.log("Success:", result);
+
+   btnText.style.display = 'inline';
+   loader.style.display  = 'none';
+   btn.disabled = false;
+
+   btn.style.display = 'none';
+   document.getElementById(type + 'Success').style.display = 'block';
+})
+.catch(err => {
+
+   console.error(err);
+
+   btnText.style.display = 'inline';
+   loader.style.display  = 'none';
+   btn.disabled = false;
+
+   errBanner.textContent = err.message;
+   errBanner.classList.add('show');
+});
+    }
+</script>
+</body>
+</html>
